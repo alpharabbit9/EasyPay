@@ -1,6 +1,6 @@
+import React, { useEffect } from "react";
 import Lenis from "lenis";
-import { useEffect } from "react"
-
+import Navbar from "./Components/Navbar";
 
 const App = () => {
 
@@ -8,19 +8,20 @@ const App = () => {
     // Initialize Lenis
     const lenis = new Lenis();
 
-    // Use requestAnimationFrame to continuously update the scroll
+    // Smooth scroll update
     function raf(time) {
       lenis.raf(time);
       requestAnimationFrame(raf);
     }
 
     requestAnimationFrame(raf);
-  }, [])
+  }, []);
+
   return (
     <div>
-
+      <Navbar />
     </div>
-  )
-}
+  );
+};
 
-export default App
+export default App;
